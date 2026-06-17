@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laptop Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Laptop Price Predictor</h1>
+
+        <p>Enter laptop details below</p>
+
+        <form method="POST" action="/predict">
+
+            <input type="number" name="brand" placeholder="Brand (0-3)" required>
+            
+            <input type="number" name="touch" placeholder="Touch Screen (0 / 1)" required>
+            
+            <input type="number" name="ram" placeholder="RAM (8 / 16)" required>
+
+            <input type="number" name="storage" placeholder="Storage (256 / 512 / 1024)" required>
+
+            <input type="number" name="processor" placeholder="Processor Score (3-8)" required>
+
+            <button type="submit">Predict Price</button>
+
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
